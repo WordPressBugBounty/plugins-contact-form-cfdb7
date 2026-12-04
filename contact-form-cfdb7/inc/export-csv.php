@@ -62,7 +62,7 @@ class CFDB7_Export_CSV{
         }
 
         fputs( $df, ( chr(0xEF) . chr(0xBB) . chr(0xBF) ) ); 
-        fputcsv( $df, $heading, $delimiter);
+        fputcsv( $df, $heading, $delimiter, '"', '' );
 
         foreach ( $array['form_id'] as $line => $form_id ) {
             $line_values = array();
@@ -70,7 +70,7 @@ class CFDB7_Export_CSV{
                 $val = isset( $array[ $array_key ][ $line ] ) ? $array[ $array_key ][ $line ] : '';
                 $line_values[ $array_key ] = $val;
             }
-            fputcsv($df, $line_values, $delimiter);
+            fputcsv($df, $line_values, $delimiter, '"', '' );
         }
     }
     /**
